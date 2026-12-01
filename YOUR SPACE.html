@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAVC Focus Room — Study &amp; Productivity</title>
+
+  <!-- Typography & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Oswald', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          fontVariantNumeric: {
+            tabular: 'tabular-nums',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       GITHUB-READY GOLDEN WHITE & WARM AMBER THEME TOKENS
+       Edit these CSS custom properties to customize light/dark palettes.
+       ===================================================================== */
+    :root {
+      /* Default: GOLDEN WHITE THEME (Crisp warm ivory/white + refined gold accents) */
+      --bg-canvas: #fcfaf5;
+      --text-primary: #1b1712;
+      --text-muted: #6e5f46;
+      --digit-bright: #1b1712;
+      --digit-dim: #b5a382;
+
+      --surface-pill: #f4efe3;
+      --surface-pill-border: #e3d2a6;
+      --active-pill-bg: #ffffff;
+      --active-pill-text: #8c6211;
+      --active-pill-border: #d4b26a;
+      --active-pill-shadow: 0 2px 8px rgba(154, 111, 20, 0.14);
+
+      --colon-dot: #c7ab6d;
+      --divider-line: #e4d3a8;
+
+      --cta-bg: #9e7116;
+      --cta-text: #fffdf9;
+      --cta-hover: #825b0e;
+      --cta-shadow: 0 12px 24px -10px rgba(158, 113, 22, 0.45);
+
+      --icon-btn-bg: #ffffff;
+      --icon-btn-border: #e2d0a1;
+      --icon-btn-text: #2a2216;
+      --icon-btn-hover: #fbf6ea;
+      --icon-btn-shadow: 0 2px 6px rgba(154, 111, 20, 0.08);
+
+      --input-bg: #ffffff;
+      --input-text: #1b1712;
+      --input-border: #c8a252;
+
+      --mini-btn-bg: #efe5ce;
+      --mini-btn-hover: #e3d4b2;
+
+      /* Split-Flap Mechanical Card Tokens (Golden White Theme) */
+      --flap-card-bg: #ffffff;
+      --flap-card-border: #dfc996;
+      --flap-card-shadow: 0 14px 28px -12px rgba(138, 99, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --flap-top-grad-start: #ffffff;
+      --flap-top-grad-end: #faf5e8;
+      --flap-top-seam: rgba(140, 102, 24, 0.18);
+      --flap-bottom-grad-start: #f7f1e2;
+      --flap-bottom-grad-end: #fffdf9;
+      --flap-bottom-seam: rgba(255, 255, 255, 0.9);
+      --flap-hinge-line: rgba(133, 95, 19, 0.22);
+      --flap-rivet: #d5b673;
+      --flap-leaf-top-start: #ffffff;
+      --flap-leaf-top-end: #f7f1e3;
+      --flap-leaf-bottom-start: #f5efe0;
+      --flap-leaf-bottom-end: #ffffff;
+
+      --accent-emerald: #059669;
+      --accent-rose: #e11d48;
+      --accent-theme-icon: #b68929;
+    }
+
+    /* WARM AMBER NIGHT MODE (Low-glare dark espresso + golden amber highlights) */
+    html.night-mode {
+      --bg-canvas: #0c0804;
+      --text-primary: #f5c478;
+      --text-muted: #a67641;
+      --digit-bright: #ffd796;
+      --digit-dim: #61411f;
+
+      --surface-pill: #170e06;
+      --surface-pill-border: #33200e;
+      --active-pill-bg: #29190b;
+      --active-pill-text: #ffd99c;
+      --active-pill-border: #5c3818;
+      --active-pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+
+      --colon-dot: #523316;
+      --divider-line: #33200e;
+
+      --cta-bg: #f4b868;
+      --cta-text: #150b03;
+      --cta-hover: #ffc97f;
+      --cta-shadow: 0 10px 24px -10px rgba(244, 184, 104, 0.35);
+
+      --icon-btn-bg: #170e06;
+      --icon-btn-border: #34210f;
+      --icon-btn-text: #f0bc72;
+      --icon-btn-hover: #25170a;
+      --icon-btn-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+
+      --input-bg: #1a1007;
+      --input-text: #ffd796;
+      --input-border: #78491f;
+
+      --mini-btn-bg: #25170a;
+      --mini-btn-hover: #36210e;
+
+      /* Split-Flap Mechanical Card Tokens (Night Mode) */
+      --flap-card-bg: #170e06;
+      --flap-card-border: #35210f;
+      --flap-card-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(245, 196, 120, 0.1);
+      --flap-top-grad-start: #221408;
+      --flap-top-grad-end: #130b04;
+      --flap-top-seam: rgba(5, 2, 0, 0.92);
+      --flap-bottom-grad-start: #120a04;
+      --flap-bottom-grad-end: #1e1208;
+      --flap-bottom-seam: rgba(245, 196, 120, 0.06);
+      --flap-hinge-line: rgba(0, 0, 0, 0.85);
+      --flap-rivet: #472a11;
+      --flap-leaf-top-start: #27170a;
+      --flap-leaf-top-end: #150c05;
+      --flap-leaf-bottom-start: #140b05;
+      --flap-leaf-bottom-end: #211408;
+
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --accent-theme-icon: #fcd34d;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-pill {
+      background-color: var(--surface-pill);
+      border-color: var(--surface-pill-border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .active-pill {
+      background-color: var(--active-pill-bg) !important;
+      color: var(--active-pill-text) !important;
+      border-color: var(--active-pill-border) !important;
+      box-shadow: var(--active-pill-shadow);
+    }
+
+    .muted-label {
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    .dim-digit-color {
+      color: var(--digit-dim);
+      transition: color 0.25s ease;
+    }
+
+    .bright-digit-color {
+      color: var(--digit-bright);
+      transition: color 0.25s ease;
+    }
+
+    .colon-dot {
+      background-color: var(--colon-dot);
+      transition: background-color 0.25s ease;
+    }
+
+    .divider-line {
+      background-color: var(--divider-line);
+      transition: background-color 0.25s ease;
+    }
+
+    .primary-cta {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      box-shadow: var(--cta-shadow);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .primary-cta:hover {
+      background-color: var(--cta-hover);
+    }
+
+    .secondary-icon-btn {
+      background-color: var(--icon-btn-bg);
+      border-color: var(--icon-btn-border);
+      color: var(--icon-btn-text);
+      box-shadow: var(--icon-btn-shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .secondary-icon-btn:hover {
+      background-color: var(--icon-btn-hover);
+    }
+
+    .inline-edit-input {
+      background-color: var(--input-bg);
+      color: var(--input-text);
+      border-color: var(--input-border);
+    }
+
+    .mini-action-btn {
+      background-color: var(--mini-btn-bg);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mini-action-btn:hover {
+      background-color: var(--mini-btn-hover);
+    }
+
+    .tabular-digits {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* =====================================================================
+       3D Mechanical Split-Flap Card Styling (Bold Oswald Digits)
+       ===================================================================== */
+    .flip-unit {
+      perspective: 900px;
+      position: relative;
+      border-radius: 1.15rem;
+      background: var(--flap-card-bg);
+      border: 1px solid var(--flap-card-border);
+      box-shadow: var(--flap-card-shadow);
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .flip-half {
+      position: relative;
+      width: 100%;
+      height: 50%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    .flip-half.top-half {
+      align-items: flex-end;
+      background: linear-gradient(180deg, var(--flap-top-grad-start) 0%, var(--flap-top-grad-end) 100%);
+      border-bottom: 1px solid var(--flap-top-seam);
+    }
+
+    .flip-half.bottom-half {
+      align-items: flex-start;
+      background: linear-gradient(180deg, var(--flap-bottom-grad-start) 0%, var(--flap-bottom-grad-end) 100%);
+      border-top: 1px solid var(--flap-bottom-seam);
+    }
+
+    .flip-digit-text {
+      font-family: 'Oswald', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      user-select: none;
+    }
+
+    .flip-half.top-half .flip-digit-text {
+      transform: translateY(50%);
+    }
+
+    .flip-half.bottom-half .flip-digit-text {
+      transform: translateY(-50%);
+    }
+
+    /* Center mechanical hinge line and side rivets */
+    .flip-hinge-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: var(--flap-hinge-line);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .flip-hinge-line::before,
+    .flip-hinge-line::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      width: 4px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--flap-rivet);
+    }
+
+    .flip-hinge-line::before {
+      left: 4px;
+    }
+
+    .flip-hinge-line::after {
+      right: 4px;
+    }
+
+    /* Animated 3D flaps */
+    .flip-leaf-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 50%;
+      overflow: hidden;
+      transform-origin: bottom center;
+      backface-visibility: hidden;
+      z-index: 15;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      background: linear-gradient(180deg, var(--flap-leaf-top-start) 0%, var(--flap-leaf-top-end) 100%);
+      border-bottom: 1px solid var(--flap-top-seam);
+    }
+
+    .flip-leaf-top .flip-digit-text {
+      transform: translateY(50%);
+    }
+
+    .flip-leaf-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      overflow: hidden;
+      transform-origin: top center;
+      backface-visibility: hidden;
+      transform: rotateX(90deg);
+      z-index: 16;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: linear-gradient(180deg, var(--flap-leaf-bottom-start) 0%, var(--flap-leaf-bottom-end) 100%);
+      border-top: 1px solid var(--flap-bottom-seam);
+    }
+
+    .flip-leaf-bottom .flip-digit-text {
+      transform: translateY(-50%);
+    }
+
+    @keyframes flipTopDown {
+      0% {
+        transform: rotateX(0deg);
+      }
+      100% {
+        transform: rotateX(-90deg);
+      }
+    }
+
+    @keyframes flipBottomUp {
+      0% {
+        transform: rotateX(90deg);
+      }
+      100% {
+        transform: rotateX(0deg);
+      }
+    }
+
+    .is-flipping .flip-leaf-top {
+      animation: flipTopDown 0.28s ease-in forwards;
+    }
+
+    .is-flipping .flip-leaf-bottom {
+      animation: flipBottomUp 0.28s ease-out 0.24s forwards;
+    }
+
+    /* Hide native number spin buttons inside inline time inputs */
+    input[type="number"].clean-num-input::-webkit-inner-spin-button,
+    input[type="number"].clean-num-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"].clean-num-input {
+      -moz-appearance: textfield;
+      font-family: 'Oswald', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Top Navigation Segmented Pill Bar + Golden White / Night Mode Toggle -->
+  <header class="w-full pt-6 sm:pt-8 px-4 flex flex-col sm:flex-row items-center justify-center relative gap-3">
+    <nav
+      aria-label="Timer Modes"
+      class="surface-pill inline-flex items-center p-1 rounded-full border max-w-full overflow-x-auto"
+    >
+      <button
+        id="tab-timer"
+        type="button"
+        data-mode="timer"
+        class="mode-tab active-pill px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap"
+      >
+        Timer
+      </button>
+      <button
+        id="tab-clock"
+        type="button"
+        data-mode="clock"
+        class="mode-tab muted-label px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap"
+      >
+        Clock
+      </button>
+      <button
+        id="tab-pomodoro"
+        type="button"
+        data-mode="pomodoro"
+        class="mode-tab muted-label px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap"
+      >
+        Pomodoro
+      </button>
+      <button
+        id="tab-stopwatch"
+        type="button"
+        data-mode="stopwatch"
+        class="mode-tab muted-label px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap"
+      >
+        Stopwatch
+      </button>
+    </nav>
+
+    <!-- Golden White vs Night Mode Toggle Button -->
+    <button
+      id="theme-mode-btn"
+      type="button"
+      title="Switch between Golden White theme and Night Mode"
+      aria-label="Toggle Golden White or Night Mode"
+      class="secondary-icon-btn sm:absolute sm:right-6 inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs font-medium cursor-pointer"
+    >
+      <!-- Sun icon in Golden White mode, Moon icon in Night mode -->
+      <svg id="sun-icon" class="w-3.5 h-3.5" style="color: var(--accent-theme-icon);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="4" />
+        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+      </svg>
+      <svg id="moon-icon" class="hidden w-3.5 h-3.5" style="color: var(--accent-theme-icon);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+      </svg>
+      <span id="theme-mode-label">Golden White</span>
+    </button>
+  </header>
+
+  <!-- Main Centerpiece Workspace -->
+  <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-8 py-6 w-full max-w-4xl mx-auto">
+
+    <!-- Status / Helper Header above Clock Display -->
+    <div class="mb-6 sm:mb-8 flex flex-col items-center gap-2 min-h-[3.25rem]">
+      <div id="status-label" class="muted-label flex items-center gap-2 text-xs sm:text-sm tracking-wide">
+        <svg id="status-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+        </svg>
+        <span id="status-text">Set duration</span>
+      </div>
+
+      <div id="sub-status" class="muted-label text-[11px] sm:text-xs h-4 text-center opacity-80">
+        Tap Hours, Minutes, or Seconds to type a custom value
+      </div>
+    </div>
+
+    <!-- Single Mechanical Flip Clock Display: Hours : Minutes : Seconds -->
+    <div class="w-full flex items-center justify-center gap-2 sm:gap-4 md:gap-7">
+
+      <!-- SINGLE HOURS FLIP CARD -->
+      <div class="flex flex-col items-center flex-1 max-w-[10.5rem] sm:max-w-[13.5rem]">
+        <div class="relative w-full flex items-center justify-center h-24 sm:h-32 md:h-40">
+          <button
+            id="hours-display"
+            type="button"
+            title="Tap to edit hours"
+            class="flip-unit w-full h-full cursor-pointer focus:outline-none"
+          >
+            <div class="flip-half top-half">
+              <span class="flip-digit-text flip-static-top text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">0</span>
+            </div>
+            <div class="flip-half bottom-half">
+              <span class="flip-digit-text flip-static-bottom text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">0</span>
+            </div>
+            <div class="flip-leaf-top">
+              <span class="flip-digit-text flip-anim-top text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">0</span>
+            </div>
+            <div class="flip-leaf-bottom">
+              <span class="flip-digit-text flip-anim-bottom text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">0</span>
+            </div>
+            <div class="flip-hinge-line"></div>
+          </button>
+          <input
+            id="hours-input"
+            type="number"
+            min="0"
+            max="99"
+            aria-label="Hours"
+            class="inline-edit-input clean-num-input hidden w-24 sm:w-32 md:w-36 text-center tabular-digits text-5xl sm:text-7xl md:text-[6.25rem] border rounded-2xl py-1 z-30 focus:outline-none"
+          />
+        </div>
+        <div class="divider-line w-full h-px mt-3 sm:mt-4 mb-2"></div>
+        <span class="muted-label text-xs sm:text-sm font-normal">Hours</span>
+      </div>
+
+      <!-- COLON 1 -->
+      <div class="flex flex-col items-center justify-center gap-3 sm:gap-5 pb-7 sm:pb-10">
+        <span class="colon-dot w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full"></span>
+        <span class="colon-dot w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full"></span>
+      </div>
+
+      <!-- SINGLE MINUTES FLIP CARD (Highlighted default 25) -->
+      <div class="flex flex-col items-center flex-1 max-w-[10.5rem] sm:max-w-[13.5rem]">
+        <div class="relative w-full flex items-center justify-center h-24 sm:h-32 md:h-40">
+          <button
+            id="minutes-display"
+            type="button"
+            title="Tap to edit minutes"
+            class="flip-unit w-full h-full cursor-pointer focus:outline-none"
+          >
+            <div class="flip-half top-half">
+              <span class="flip-digit-text flip-static-top text-5xl sm:text-7xl md:text-[6.25rem] bright-digit-color">25</span>
+            </div>
+            <div class="flip-half bottom-half">
+              <span class="flip-digit-text flip-static-bottom text-5xl sm:text-7xl md:text-[6.25rem] bright-digit-color">25</span>
+            </div>
+            <div class="flip-leaf-top">
+              <span class="flip-digit-text flip-anim-top text-5xl sm:text-7xl md:text-[6.25rem] bright-digit-color">25</span>
+            </div>
+            <div class="flip-leaf-bottom">
+              <span class="flip-digit-text flip-anim-bottom text-5xl sm:text-7xl md:text-[6.25rem] bright-digit-color">25</span>
+            </div>
+            <div class="flip-hinge-line"></div>
+          </button>
+          <input
+            id="minutes-input"
+            type="number"
+            min="0"
+            max="999"
+            aria-label="Minutes"
+            class="inline-edit-input clean-num-input hidden w-28 sm:w-36 md:w-44 text-center tabular-digits text-5xl sm:text-7xl md:text-[6.25rem] border rounded-2xl py-1 z-30 focus:outline-none"
+          />
+        </div>
+        <div class="divider-line w-full h-px mt-3 sm:mt-4 mb-2"></div>
+        <span class="muted-label text-xs sm:text-sm font-normal">Minutes</span>
+      </div>
+
+      <!-- COLON 2 -->
+      <div class="flex flex-col items-center justify-center gap-3 sm:gap-5 pb-7 sm:pb-10">
+        <span class="colon-dot w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full"></span>
+        <span class="colon-dot w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full"></span>
+      </div>
+
+      <!-- SINGLE SECONDS FLIP CARD -->
+      <div class="flex flex-col items-center flex-1 max-w-[10.5rem] sm:max-w-[13.5rem]">
+        <div class="relative w-full flex items-center justify-center h-24 sm:h-32 md:h-40">
+          <button
+            id="seconds-display"
+            type="button"
+            title="Tap to edit seconds"
+            class="flip-unit w-full h-full cursor-pointer focus:outline-none"
+          >
+            <div class="flip-half top-half">
+              <span class="flip-digit-text flip-static-top text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">00</span>
+            </div>
+            <div class="flip-half bottom-half">
+              <span class="flip-digit-text flip-static-bottom text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">00</span>
+            </div>
+            <div class="flip-leaf-top">
+              <span class="flip-digit-text flip-anim-top text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">00</span>
+            </div>
+            <div class="flip-leaf-bottom">
+              <span class="flip-digit-text flip-anim-bottom text-5xl sm:text-7xl md:text-[6.25rem] dim-digit-color">00</span>
+            </div>
+            <div class="flip-hinge-line"></div>
+          </button>
+          <input
+            id="seconds-input"
+            type="number"
+            min="0"
+            max="59"
+            aria-label="Seconds"
+            class="inline-edit-input clean-num-input hidden w-24 sm:w-32 md:w-36 text-center tabular-digits text-5xl sm:text-7xl md:text-[6.25rem] border rounded-2xl py-1 z-30 focus:outline-none"
+          />
+        </div>
+        <div class="divider-line w-full h-px mt-3 sm:mt-4 mb-2"></div>
+        <span class="muted-label text-xs sm:text-sm font-normal">Seconds</span>
+      </div>
+
+    </div>
+
+    <!-- Quick Duration Preset Pills (Shown in Timer mode) -->
+    <div id="presets-container" class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+      <button
+        type="button"
+        data-seconds="900"
+        class="preset-pill surface-pill muted-label px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm border transition-colors cursor-pointer"
+      >
+        15m
+      </button>
+      <button
+        type="button"
+        data-seconds="1500"
+        class="preset-pill active-pill px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm border font-medium transition-colors cursor-pointer"
+      >
+        25m
+      </button>
+      <button
+        type="button"
+        data-seconds="2700"
+        class="preset-pill surface-pill muted-label px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm border transition-colors cursor-pointer"
+      >
+        45m
+      </button>
+      <button
+        type="button"
+        data-seconds="3600"
+        class="preset-pill surface-pill muted-label px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm border transition-colors cursor-pointer"
+      >
+        1h
+      </button>
+      <button
+        type="button"
+        data-seconds="7200"
+        class="preset-pill surface-pill muted-label px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm border transition-colors cursor-pointer"
+      >
+        2h
+      </button>
+    </div>
+
+    <!-- Pomodoro Break Settings Pill Row (Shown only in Pomodoro mode) -->
+    <div id="pomodoro-controls" class="hidden mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+      <button
+        id="pomo-focus-btn"
+        type="button"
+        class="active-pill px-3.5 py-1.5 rounded-full border transition cursor-pointer"
+      >
+        Focus (25m)
+      </button>
+      <button
+        id="pomo-short-break-btn"
+        type="button"
+        class="surface-pill muted-label px-3.5 py-1.5 rounded-full border transition cursor-pointer"
+      >
+        Short Break (5m)
+      </button>
+      <button
+        id="pomo-long-break-btn"
+        type="button"
+        class="surface-pill muted-label px-3.5 py-1.5 rounded-full border transition cursor-pointer"
+      >
+        Long Break (15m)
+      </button>
+    </div>
+
+    <!-- Primary Action Row: Start Timer Pill + Music Upload/Play Button + Sound/Mute Button + Reset -->
+    <div id="action-controls" class="mt-9 sm:mt-11 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+      <button
+        id="primary-action-btn"
+        type="button"
+        class="primary-cta inline-flex items-center justify-center gap-2.5 active:scale-[0.98] font-medium text-sm sm:text-base px-7 sm:px-8 py-3.5 sm:py-4 rounded-full cursor-pointer"
+      >
+        <svg id="primary-btn-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M8 5.14v13.72a1 1 0 001.52.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z" />
+        </svg>
+        <span id="primary-btn-label">Start Timer</span>
+      </button>
+
+      <!-- Compact Music Upload / Playback Toggle Button beside Start Timer -->
+      <button
+        id="music-btn"
+        type="button"
+        title="Upload &amp; play background music from your device"
+        aria-label="Upload or toggle focus music"
+        class="secondary-icon-btn relative inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full active:scale-[0.97] border cursor-pointer"
+      >
+        <svg id="music-note-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+        </svg>
+        <span
+          id="music-active-dot"
+          class="hidden absolute top-2.5 right-2.5 w-2 h-2 rounded-full"
+          style="background-color: var(--accent-emerald);"
+        ></span>
+      </button>
+
+      <!-- Sound / Mute Toggle Button Next to Music Button -->
+      <button
+        id="sound-toggle-btn"
+        type="button"
+        title="Mute or turn sound back on"
+        aria-label="Mute or unmute sound"
+        class="secondary-icon-btn relative inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full active:scale-[0.97] border cursor-pointer"
+      >
+        <svg id="speaker-on-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M18.36 5.64a9 9 0 010 12.72" />
+        </svg>
+        <svg id="speaker-muted-icon" class="hidden w-5 h-5" style="color: var(--accent-rose);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M22 9l-6 6M16 9l6 6" />
+        </svg>
+      </button>
+
+      <!-- Reset Button -->
+      <button
+        id="reset-btn"
+        type="button"
+        title="Reset timer"
+        aria-label="Reset timer"
+        class="secondary-icon-btn hidden inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full active:scale-[0.97] border cursor-pointer"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Hidden File Input for Device/Phone Audio Upload -->
+    <input
+      id="audio-file-input"
+      type="file"
+      accept="audio/*"
+      class="hidden"
+    />
+
+    <!-- Subtle Music Bar / Track Info + Volume Level -->
+    <div id="music-track-bar" class="surface-pill hidden mt-5 max-w-md w-full px-4 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="music-state-badge" class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--text-muted);"></span>
+        <span id="music-track-name" class="truncate font-medium">No track selected</span>
+        <span id="music-vol-badge" class="muted-label text-[11px] shrink-0">80%</span>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="music-playpause-btn"
+          type="button"
+          class="mini-action-btn px-2.5 py-1 rounded-full cursor-pointer"
+        >
+          Play
+        </button>
+        <button
+          id="music-change-btn"
+          type="button"
+          class="mini-action-btn muted-label px-2.5 py-1 rounded-full cursor-pointer"
+        >
+          Change
+        </button>
+        <button
+          id="music-clear-btn"
+          type="button"
+          title="Remove audio"
+          class="muted-label p-1 rounded-full cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle Toast / Notification Banner -->
+    <div id="toast-banner" class="surface-pill hidden mt-4 px-4 py-2 rounded-full border text-xs transition-opacity duration-200">
+      <span id="toast-message"></span>
+    </div>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="muted-label w-full py-4 px-4 text-center text-[11px] opacity-80">
+    Tap any flip card to edit • Golden White &amp; Night Mode toggle at top • Upload audio to play during sessions
+  </footer>
+
+  <!-- HTML5 Audio Element for Uploaded Focus Music -->
+  <audio id="focus-audio" loop preload="metadata"></audio>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         Application State
+         ===================================================================== */
+      const state = {
+        mode: 'timer', // 'timer' | 'clock' | 'pomodoro' | 'stopwatch'
+        nightMode: false, // false = Golden White theme, true = Warm Amber Night mode
+        isRunning: false,
+        intervalId: null,
+
+        // Timer state (default 25 minutes)
+        timerInitialSeconds: 25 * 60,
+        timerRemainingSeconds: 25 * 60,
+
+        // Pomodoro state
+        pomoPhase: 'focus', // 'focus' | 'shortBreak' | 'longBreak'
+        pomoCompletedSessions: 0,
+        pomoDurations: {
+          focus: 25 * 60,
+          shortBreak: 5 * 60,
+          longBreak: 15 * 60,
+        },
+        pomoRemainingSeconds: 25 * 60,
+
+        // Stopwatch state
+        stopwatchSeconds: 0,
+
+        // Audio / Background focus music state
+        audioUrl: null,
+        audioFileName: '',
+        audioLoaded: false,
+        isMuted: false,
+        activeVolume: 0.8,
+
+        // Last rendered flip digit values to trigger flip animation only on change
+        lastFlipValues: {
+          hours: null,
+          minutes: null,
+          seconds: null,
+        },
+      };
+
+      /* =====================================================================
+         DOM References
+         ===================================================================== */
+      const htmlRoot = document.documentElement;
+      const themeModeBtn = document.getElementById('theme-mode-btn');
+      const themeModeLabel = document.getElementById('theme-mode-label');
+      const sunIcon = document.getElementById('sun-icon');
+      const moonIcon = document.getElementById('moon-icon');
+
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const statusText = document.getElementById('status-text');
+      const subStatus = document.getElementById('sub-status');
+
+      const hoursDisplay = document.getElementById('hours-display');
+      const minutesDisplay = document.getElementById('minutes-display');
+      const secondsDisplay = document.getElementById('seconds-display');
+
+      const hoursInput = document.getElementById('hours-input');
+      const minutesInput = document.getElementById('minutes-input');
+      const secondsInput = document.getElementById('seconds-input');
+
+      const presetsContainer = document.getElementById('presets-container');
+      const presetPills = document.querySelectorAll('.preset-pill');
+      const pomodoroControls = document.getElementById('pomodoro-controls');
+
+      const primaryActionBtn = document.getElementById('primary-action-btn');
+      const primaryBtnIcon = document.getElementById('primary-btn-icon');
+      const primaryBtnLabel = document.getElementById('primary-btn-label');
+      const resetBtn = document.getElementById('reset-btn');
+      const actionControls = document.getElementById('action-controls');
+
+      const musicBtn = document.getElementById('music-btn');
+      const musicActiveDot = document.getElementById('music-active-dot');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const speakerOnIcon = document.getElementById('speaker-on-icon');
+      const speakerMutedIcon = document.getElementById('speaker-muted-icon');
+
+      const audioFileInput = document.getElementById('audio-file-input');
+      const musicTrackBar = document.getElementById('music-track-bar');
+      const musicTrackName = document.getElementById('music-track-name');
+      const musicVolBadge = document.getElementById('music-vol-badge');
+      const musicStateBadge = document.getElementById('music-state-badge');
+      const musicPlayPauseBtn = document.getElementById('music-playpause-btn');
+      const musicChangeBtn = document.getElementById('music-change-btn');
+      const musicClearBtn = document.getElementById('music-clear-btn');
+      const focusAudio = document.getElementById('focus-audio');
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+
+      let toastTimeout = null;
+      let audioCtx = null;
+
+      /* =====================================================================
+         Toast Notification Helper
+         ===================================================================== */
+      function showToast(msg, duration = 2600) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, duration);
+      }
+
+      /* =====================================================================
+         Theme Mode (Golden White vs. Warm Amber Night Mode)
+         ===================================================================== */
+      function applyThemeMode() {
+        try {
+          if (state.nightMode) {
+            htmlRoot.classList.add('night-mode');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+            themeModeLabel.textContent = 'Night Mode';
+          } else {
+            htmlRoot.classList.remove('night-mode');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+            themeModeLabel.textContent = 'Golden White';
+          }
+        } catch (err) {
+          console.error('Theme toggle error:', err);
+        }
+      }
+
+      themeModeBtn.addEventListener('click', () => {
+        state.nightMode = !state.nightMode;
+        applyThemeMode();
+        showToast(
+          state.nightMode
+            ? 'Night Mode active — low-glare warm amber'
+            : 'Golden White theme active — crisp ivory & gold'
+        );
+      });
+
+      /* =====================================================================
+         Time Formatting & Mechanical Split-Flap Renderer
+         ===================================================================== */
+      function splitSeconds(totalSec) {
+        const clamped = Math.max(0, Math.floor(totalSec));
+        const h = Math.floor(clamped / 3600);
+        const m = Math.floor((clamped % 3600) / 60);
+        const s = clamped % 60;
+        return { h, m, s };
+      }
+
+      function setDigitEmphasis(el, isBright) {
+        const spans = el.querySelectorAll('.flip-digit-text');
+        spans.forEach((span) => {
+          span.classList.remove('bright-digit-color', 'dim-digit-color');
+          span.classList.add(isBright ? 'bright-digit-color' : 'dim-digit-color');
+        });
+      }
+
+      function updateFlipUnit(unitEl, key, nextStr, isBright) {
+        if (!unitEl) return;
+        setDigitEmphasis(unitEl, isBright);
+        const prevStr = state.lastFlipValues[key];
+
+        const staticTop = unitEl.querySelector('.flip-static-top');
+        const staticBottom = unitEl.querySelector('.flip-static-bottom');
+        const animTop = unitEl.querySelector('.flip-anim-top');
+        const animBottom = unitEl.querySelector('.flip-anim-bottom');
+
+        if (prevStr === null || prevStr === undefined) {
+          staticTop.textContent = nextStr;
+          staticBottom.textContent = nextStr;
+          animTop.textContent = nextStr;
+          animBottom.textContent = nextStr;
+          state.lastFlipValues[key] = nextStr;
+          return;
+        }
+
+        if (prevStr === nextStr) {
+          staticTop.textContent = nextStr;
+          staticBottom.textContent = nextStr;
+          return;
+        }
+
+        staticTop.textContent = nextStr;
+        staticBottom.textContent = prevStr;
+
+        animTop.textContent = prevStr;
+        animBottom.textContent = nextStr;
+
+        unitEl.classList.remove('is-flipping');
+        void unitEl.offsetWidth;
+        unitEl.classList.add('is-flipping');
+
+        state.lastFlipValues[key] = nextStr;
+
+        window.setTimeout(() => {
+          staticBottom.textContent = nextStr;
+          animTop.textContent = nextStr;
+          unitEl.classList.remove('is-flipping');
+        }, 560);
+      }
+
+      function renderDigits(hoursVal, minutesVal, secondsVal, options = {}) {
+        const {
+          brightHours = hoursVal > 0,
+          brightMinutes = true,
+          brightSeconds = secondsVal > 0,
+        } = options;
+
+        const hStr = String(hoursVal).padStart(2, '0');
+        const mStr = String(minutesVal).padStart(2, '0');
+        const sStr = String(secondsVal).padStart(2, '0');
+
+        updateFlipUnit(hoursDisplay, 'hours', hStr, brightHours);
+        updateFlipUnit(minutesDisplay, 'minutes', mStr, brightMinutes);
+        updateFlipUnit(secondsDisplay, 'seconds', sStr, brightSeconds);
+      }
+
+      /* =====================================================================
+         Completion Chime (Web Audio API)
+         ===================================================================== */
+      function playCompletionChime() {
+        if (state.isMuted) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.16);
+
+            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + idx * 0.16 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.16 + 0.65);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(audioCtx.currentTime + idx * 0.16);
+            osc.stop(audioCtx.currentTime + idx * 0.16 + 0.7);
+          });
+        } catch (err) {
+          console.warn('Chime playback skipped:', err);
+        }
+      }
+
+      /* =====================================================================
+         Background Focus Audio Controls
+         ===================================================================== */
+      function applyEffectiveVolume() {
+        focusAudio.muted = state.isMuted;
+        focusAudio.volume = state.isMuted ? 0 : state.activeVolume;
+      }
+
+      function updateSoundToggleUI() {
+        if (state.isMuted) {
+          speakerOnIcon.classList.add('hidden');
+          speakerMutedIcon.classList.remove('hidden');
+        } else {
+          speakerOnIcon.classList.remove('hidden');
+          speakerMutedIcon.classList.add('hidden');
+        }
+        applyEffectiveVolume();
+      }
+
+      function updateMusicUI() {
+        const isPlayingAudio = state.audioLoaded && !focusAudio.paused;
+        musicVolBadge.textContent = `${Math.round(state.activeVolume * 100)}%`;
+
+        if (state.audioLoaded) {
+          musicTrackBar.classList.remove('hidden');
+          musicTrackName.textContent = state.audioFileName || 'Uploaded Track';
+          musicPlayPauseBtn.textContent = isPlayingAudio ? 'Pause' : 'Play';
+          musicActiveDot.classList.toggle('hidden', !isPlayingAudio);
+          musicStateBadge.style.backgroundColor = isPlayingAudio
+            ? 'var(--accent-emerald)'
+            : 'var(--text-muted)';
+        } else {
+          musicTrackBar.classList.add('hidden');
+          musicActiveDot.classList.add('hidden');
+        }
+      }
+
+      function syncMusicWithSession(shouldPlay) {
+        if (!state.audioLoaded) return;
+        try {
+          if (shouldPlay) {
+            applyEffectiveVolume();
+            const playPromise = focusAudio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise
+                .then(() => updateMusicUI())
+                .catch(() => updateMusicUI());
+            }
+          } else {
+            focusAudio.pause();
+            updateMusicUI();
+          }
+        } catch (err) {
+          console.error('Audio sync error:', err);
+        }
+      }
+
+      function handleAudioFileSelected(file) {
+        if (!file) return;
+        if (state.audioUrl) {
+          URL.revokeObjectURL(state.audioUrl);
+        }
+        state.audioUrl = URL.createObjectURL(file);
+        state.audioFileName = file.name.replace(/\.[^/.]+$/, '');
+        state.audioLoaded = true;
+
+        focusAudio.src = state.audioUrl;
+        applyEffectiveVolume();
+        updateMusicUI();
+
+        const shouldAutoPlay =
+          state.isRunning &&
+          (state.mode === 'timer' ||
+            state.mode === 'stopwatch' ||
+            (state.mode === 'pomodoro' && state.pomoPhase === 'focus'));
+
+        if (shouldAutoPlay) {
+          syncMusicWithSession(true);
+          showToast(`Playing "${state.audioFileName}"`);
+        } else {
+          showToast(`Loaded "${state.audioFileName}" — plays when session starts`);
+        }
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!state.audioLoaded) {
+          audioFileInput.click();
+          return;
+        }
+        if (focusAudio.paused) {
+          syncMusicWithSession(true);
+          showToast(`Playing "${state.audioFileName}"`);
+        } else {
+          syncMusicWithSession(false);
+          showToast('Background music paused');
+        }
+      });
+
+      musicPlayPauseBtn.addEventListener('click', () => {
+        if (!state.audioLoaded) {
+          audioFileInput.click();
+          return;
+        }
+        if (focusAudio.paused) {
+          syncMusicWithSession(true);
+        } else {
+          syncMusicWithSession(false);
+        }
+      });
+
+      musicChangeBtn.addEventListener('click', () => audioFileInput.click());
+
+      musicClearBtn.addEventListener('click', () => {
+        focusAudio.pause();
+        focusAudio.removeAttribute('src');
+        if (state.audioUrl) {
+          URL.revokeObjectURL(state.audioUrl);
+        }
+        state.audioUrl = null;
+        state.audioFileName = '';
+        state.audioLoaded = false;
+        audioFileInput.value = '';
+        updateMusicUI();
+        showToast('Background audio removed');
+      });
+
+      audioFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          handleAudioFileSelected(file);
+        }
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        state.isMuted = !state.isMuted;
+        updateSoundToggleUI();
+        showToast(state.isMuted ? 'Sound muted' : 'Sound unmuted');
+      });
+
+      focusAudio.addEventListener('play', updateMusicUI);
+      focusAudio.addEventListener('pause', updateMusicUI);
+
+      /* =====================================================================
+         Inline Tap-to-Edit on Flip Cards (Timer Mode when Paused)
+         ===================================================================== */
+      function canInlineEdit() {
+        return state.mode === 'timer' && !state.isRunning;
+      }
+
+      function openInlineEdit(part) {
+        if (!canInlineEdit()) {
+          if (state.mode === 'timer' && state.isRunning) {
+            showToast('Pause the timer first to edit digits');
+          }
+          return;
+        }
+
+        const { h, m, s } = splitSeconds(state.timerRemainingSeconds);
+
+        hoursDisplay.classList.add('hidden');
+        minutesDisplay.classList.add('hidden');
+        secondsDisplay.classList.add('hidden');
+
+        hoursInput.classList.add('hidden');
+        minutesInput.classList.add('hidden');
+        secondsInput.classList.add('hidden');
+
+        hoursInput.value = h;
+        minutesInput.value = m;
+        secondsInput.value = s;
+
+        let targetInput = minutesInput;
+        if (part === 'hours') targetInput = hoursInput;
+        else if (part === 'seconds') targetInput = secondsInput;
+
+        targetInput.classList.remove('hidden');
+        targetInput.focus();
+        targetInput.select();
+      }
+
+      function commitInlineEdit() {
+        const anyOpen =
+          !hoursInput.classList.contains('hidden') ||
+          !minutesInput.classList.contains('hidden') ||
+          !secondsInput.classList.contains('hidden');
+
+        if (!anyOpen) return;
+
+        const h = Math.max(0, Math.min(99, parseInt(hoursInput.value, 10) || 0));
+        const m = Math.max(0, Math.min(999, parseInt(minutesInput.value, 10) || 0));
+        const s = Math.max(0, Math.min(59, parseInt(secondsInput.value, 10) || 0));
+
+        let totalSec = h * 3600 + m * 60 + s;
+        if (totalSec <= 0) {
+          totalSec = 60;
+        }
+
+        state.timerInitialSeconds = totalSec;
+        state.timerRemainingSeconds = totalSec;
+
+        hoursInput.classList.add('hidden');
+        minutesInput.classList.add('hidden');
+        secondsInput.classList.add('hidden');
+
+        hoursDisplay.classList.remove('hidden');
+        minutesDisplay.classList.remove('hidden');
+        secondsDisplay.classList.remove('hidden');
+
+        highlightMatchingPreset(totalSec);
+        renderCurrentMode();
+      }
+
+      hoursDisplay.addEventListener('click', () => openInlineEdit('hours'));
+      minutesDisplay.addEventListener('click', () => openInlineEdit('minutes'));
+      secondsDisplay.addEventListener('click', () => openInlineEdit('seconds'));
+
+      [hoursInput, minutesInput, secondsInput].forEach((inputEl) => {
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitInlineEdit();
+          } else if (e.key === 'Escape') {
+            hoursInput.classList.add('hidden');
+            minutesInput.classList.add('hidden');
+            secondsInput.classList.add('hidden');
+            hoursDisplay.classList.remove('hidden');
+            minutesDisplay.classList.remove('hidden');
+            secondsDisplay.classList.remove('hidden');
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const clickedInsideCardOrInput =
+          hoursDisplay.contains(e.target) ||
+          minutesDisplay.contains(e.target) ||
+          secondsDisplay.contains(e.target) ||
+          hoursInput.contains(e.target) ||
+          minutesInput.contains(e.target) ||
+          secondsInput.contains(e.target);
+
+        if (!clickedInsideCardOrInput) {
+          commitInlineEdit();
+        }
+      });
+
+      /* =====================================================================
+         Presets & Mode Switching Logic
+         ===================================================================== */
+      function highlightMatchingPreset(secondsVal) {
+        presetPills.forEach((pill) => {
+          const pillSec = parseInt(pill.dataset.seconds, 10);
+          const isMatch = pillSec === secondsVal;
+          pill.classList.toggle('active-pill', isMatch);
+          pill.classList.toggle('font-medium', isMatch);
+          pill.classList.toggle('surface-pill', !isMatch);
+          pill.classList.toggle('muted-label', !isMatch);
+        });
+      }
+
+      presetPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          commitInlineEdit();
+          const sec = parseInt(pill.dataset.seconds, 10) || 1500;
+          stopInterval();
+          syncMusicWithSession(false);
+          state.timerInitialSeconds = sec;
+          state.timerRemainingSeconds = sec;
+          highlightMatchingPreset(sec);
+          renderCurrentMode();
+        });
+      });
+
+      function stopInterval() {
+        if (state.intervalId !== null) {
+          clearInterval(state.intervalId);
+          state.intervalId = null;
+        }
+        state.isRunning = false;
+      }
+
+      function startClockLoop() {
+        stopInterval();
+        state.isRunning = true;
+
+        state.intervalId = window.setInterval(() => {
+          if (state.mode === 'clock') {
+            renderCurrentMode();
+            return;
+          }
+
+          if (state.mode === 'timer') {
+            if (state.timerRemainingSeconds > 1) {
+              state.timerRemainingSeconds -= 1;
+              renderCurrentMode();
+            } else {
+              state.timerRemainingSeconds = 0;
+              stopInterval();
+              syncMusicWithSession(false);
+              renderCurrentMode();
+              playCompletionChime();
+              showToast('Timer complete!');
+            }
+          } else if (state.mode === 'pomodoro') {
+            if (state.pomoRemainingSeconds > 1) {
+              state.pomoRemainingSeconds -= 1;
+              renderCurrentMode();
+            } else {
+              state.pomoRemainingSeconds = 0;
+              stopInterval();
+              playCompletionChime();
+
+              if (state.pomoPhase === 'focus') {
+                state.pomoCompletedSessions += 1;
+                const nextPhase = state.pomoCompletedSessions % 4 === 0 ? 'longBreak' : 'shortBreak';
+                showToast('Focus session complete! Starting break...');
+                setPomodoroPhase(nextPhase, true);
+              } else {
+                showToast('Break finished! Ready for next focus session.');
+                setPomodoroPhase('focus', false);
+              }
+            }
+          } else if (state.mode === 'stopwatch') {
+            state.stopwatchSeconds += 1;
+            renderCurrentMode();
+          }
+        }, 1000);
+      }
+
+      function switchMode(newMode) {
+        if (state.mode === newMode) return;
+        commitInlineEdit();
+        stopInterval();
+        syncMusicWithSession(false);
+
+        state.mode = newMode;
+
+        modeTabs.forEach((tab) => {
+          const active = tab.dataset.mode === newMode;
+          tab.classList.toggle('active-pill', active);
+          tab.classList.toggle('surface-pill', !active);
+          tab.classList.toggle('muted-label', !active);
+        });
+
+        if (newMode === 'clock') {
+          startClockLoop();
+        }
+
+        renderCurrentMode();
+      }
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchMode(tab.dataset.mode));
+      });
+
+      function setPomodoroPhase(phase, autoStart = false) {
+        stopInterval();
+        syncMusicWithSession(false);
+        state.pomoPhase = phase;
+        state.pomoRemainingSeconds = state.pomoDurations[phase];
+
+        const btnMap = {
+          focus: document.getElementById('pomo-focus-btn'),
+          shortBreak: document.getElementById('pomo-short-break-btn'),
+          longBreak: document.getElementById('pomo-long-break-btn'),
+        };
+
+        Object.entries(btnMap).forEach(([key, btn]) => {
+          const active = key === phase;
+          btn.classList.toggle('active-pill', active);
+          btn.classList.toggle('surface-pill', !active);
+          btn.classList.toggle('muted-label', !active);
+        });
+
+        renderCurrentMode();
+
+        if (autoStart) {
+          startClockLoop();
+          syncMusicWithSession(phase === 'focus');
+          renderCurrentMode();
+        }
+      }
+
+      document.getElementById('pomo-focus-btn').addEventListener('click', () => setPomodoroPhase('focus', false));
+      document.getElementById('pomo-short-break-btn').addEventListener('click', () => setPomodoroPhase('shortBreak', false));
+      document.getElementById('pomo-long-break-btn').addEventListener('click', () => setPomodoroPhase('longBreak', false));
+
+      /* =====================================================================
+         Primary Start / Pause & Reset Actions
+         ===================================================================== */
+      function setPrimaryButtonIcon(isPause) {
+        if (isPause) {
+          primaryBtnIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z" />';
+        } else {
+          primaryBtnIcon.innerHTML = '<path d="M8 5.14v13.72a1 1 0 001.52.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z" />';
+        }
+      }
+
+      primaryActionBtn.addEventListener('click', () => {
+        commitInlineEdit();
+
+        if (state.mode === 'timer') {
+          if (state.isRunning) {
+            stopInterval();
+            syncMusicWithSession(false);
+            renderCurrentMode();
+          } else {
+            if (state.timerRemainingSeconds <= 0) {
+              state.timerRemainingSeconds = state.timerInitialSeconds || 25 * 60;
+            }
+            startClockLoop();
+            syncMusicWithSession(true);
+            renderCurrentMode();
+          }
+        } else if (state.mode === 'pomodoro') {
+          if (state.isRunning) {
+            stopInterval();
+            syncMusicWithSession(false);
+            renderCurrentMode();
+          } else {
+            if (state.pomoRemainingSeconds <= 0) {
+              state.pomoRemainingSeconds = state.pomoDurations[state.pomoPhase];
+            }
+            startClockLoop();
+            syncMusicWithSession(state.pomoPhase === 'focus');
+            renderCurrentMode();
+          }
+        } else if (state.mode === 'stopwatch') {
+          if (state.isRunning) {
+            stopInterval();
+            syncMusicWithSession(false);
+            renderCurrentMode();
+          } else {
+            startClockLoop();
+            syncMusicWithSession(true);
+            renderCurrentMode();
+          }
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        stopInterval();
+        syncMusicWithSession(false);
+
+        if (state.mode === 'timer') {
+          state.timerRemainingSeconds = state.timerInitialSeconds;
+        } else if (state.mode === 'pomodoro') {
+          state.pomoRemainingSeconds = state.pomoDurations[state.pomoPhase];
+        } else if (state.mode === 'stopwatch') {
+          state.stopwatchSeconds = 0;
+        }
+        renderCurrentMode();
+      });
+
+      /* =====================================================================
+         Master Render Function
+         ===================================================================== */
+      function renderCurrentMode() {
+        if (state.mode === 'timer') {
+          presetsContainer.classList.remove('hidden');
+          pomodoroControls.classList.add('hidden');
+          actionControls.classList.remove('hidden');
+
+          const { h, m, s } = splitSeconds(state.timerRemainingSeconds);
+          renderDigits(h, m, s, {
+            brightHours: h > 0,
+            brightMinutes: true,
+            brightSeconds: s > 0,
+          });
+
+          if (state.isRunning) {
+            statusText.textContent = 'Focus session in progress';
+            subStatus.textContent = state.audioLoaded && !focusAudio.paused
+              ? `Playing: ${state.audioFileName}`
+              : 'Stay locked in — pause anytime';
+            primaryBtnLabel.textContent = 'Pause Timer';
+            setPrimaryButtonIcon(true);
+            resetBtn.classList.remove('hidden');
+          } else {
+            statusText.textContent = 'Set duration';
+            subStatus.textContent = 'Tap Hours, Minutes, or Seconds to type a custom value';
+            primaryBtnLabel.textContent = 'Start Timer';
+            setPrimaryButtonIcon(false);
+            const isModified = state.timerRemainingSeconds !== state.timerInitialSeconds;
+            resetBtn.classList.toggle('hidden', !isModified);
+          }
+        } else if (state.mode === 'clock') {
+          presetsContainer.classList.add('hidden');
+          pomodoroControls.classList.add('hidden');
+          actionControls.classList.add('hidden');
+          resetBtn.classList.add('hidden');
+
+          const now = new Date();
+          const h = now.getHours();
+          const m = now.getMinutes();
+          const s = now.getSeconds();
+
+          renderDigits(h, m, s, {
+            brightHours: true,
+            brightMinutes: true,
+            brightSeconds: true,
+          });
+
+          statusText.textContent = 'Current local time';
+          subStatus.textContent = now.toLocaleDateString(undefined, {
+            weekday: 'long',
+            month: 'short',
+            day: 'numeric',
+          });
+        } else if (state.mode === 'pomodoro') {
+          presetsContainer.classList.add('hidden');
+          pomodoroControls.classList.remove('hidden');
+          actionControls.classList.remove('hidden');
+
+          const { h, m, s } = splitSeconds(state.pomoRemainingSeconds);
+          renderDigits(h, m, s, {
+            brightHours: h > 0,
+            brightMinutes: true,
+            brightSeconds: s > 0,
+          });
+
+          const phaseLabels = {
+            focus: 'Pomodoro Focus',
+            shortBreak: 'Short Break',
+            longBreak: 'Long Break',
+          };
+
+          statusText.textContent = `${phaseLabels[state.pomoPhase]} • Completed: ${state.pomoCompletedSessions}`;
+          subStatus.textContent = state.isRunning
+            ? (state.pomoPhase === 'focus' ? 'Deep work interval active' : 'Recharge & step away from the screen')
+            : 'Ready to begin Pomodoro cycle';
+
+          primaryBtnLabel.textContent = state.isRunning ? 'Pause' : 'Start Focus';
+          setPrimaryButtonIcon(state.isRunning);
+
+          const isModified = state.pomoRemainingSeconds !== state.pomoDurations[state.pomoPhase];
+          resetBtn.classList.toggle('hidden', !isModified && !state.isRunning);
+        } else if (state.mode === 'stopwatch') {
+          presetsContainer.classList.add('hidden');
+          pomodoroControls.classList.add('hidden');
+          actionControls.classList.remove('hidden');
+
+          const { h, m, s } = splitSeconds(state.stopwatchSeconds);
+          renderDigits(h, m, s, {
+            brightHours: h > 0,
+            brightMinutes: true,
+            brightSeconds: true,
+          });
+
+          statusText.textContent = state.isRunning ? 'Stopwatch running' : 'Stopwatch ready';
+          subStatus.textContent = 'Elapsed time counter';
+          primaryBtnLabel.textContent = state.isRunning ? 'Pause' : 'Start Stopwatch';
+          setPrimaryButtonIcon(state.isRunning);
+          resetBtn.classList.toggle('hidden', state.stopwatchSeconds === 0 && !state.isRunning);
+        }
+      }
+
+      /* =====================================================================
+         Initial Boot
+         ===================================================================== */
+      applyThemeMode();
+      updateSoundToggleUI();
+      updateMusicUI();
+      renderCurrentMode();
+    })();
+  </script>
+</body>
+</html>
